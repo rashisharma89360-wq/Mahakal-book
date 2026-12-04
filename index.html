@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAHAKAL BOOK | Sports Centre</title>
+<style>
+:root{--bg:#07120e;--panel:#10231b;--panel2:#142c22;--green:#20c477;--muted:#9ab3a6;--line:#244536;--white:#f3fff8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}
+header{padding:18px 16px;background:#0b1b14;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:21px;font-weight:800;letter-spacing:1px}.brand span{color:var(--green)}
+.pill{font-size:11px;color:#baf6d4;border:1px solid #28734e;border-radius:30px;padding:6px 9px}
+main{max-width:1000px;margin:auto;padding:16px}.hero{padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#123324,#0b1b14)}
+h1{font-size:25px;margin:0 0 7px}.sub{color:var(--muted);line-height:1.5;margin:0}
+.notice{margin:14px 0;padding:11px 13px;border-radius:10px;background:#2a2410;color:#f7dfa0;font-size:12px;line-height:1.5}
+.tabs{display:flex;gap:8px;overflow:auto;margin:17px 0}.tabs button,.filter{border:1px solid var(--line);background:var(--panel);color:var(--white);padding:10px 14px;border-radius:10px;white-space:nowrap}
+.tabs button.active{background:var(--green);color:#052013;font-weight:bold}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}.sectionhead h2{font-size:18px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.match{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
+.league{font-size:11px;color:var(--muted);margin-bottom:12px}.teams{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:bold}
+.team{flex:1}.team:last-child{text-align:right}.score{font-size:20px;color:var(--green);font-weight:800;white-space:nowrap}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding-top:11px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.status{color:#ffd477}.upcoming{color:#9bc8ff}.empty{padding:24px;text-align:center;color:var(--muted);background:var(--panel);border-radius:12px}
+footer{padding:22px 16px;text-align:center;color:var(--muted);font-size:12px}
+input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;color:white}
+</style>
+</head>
+<body>
+<header><div class="brand">MAHAKAL <span>BOOK</span></div><div class="pill">SPORTS CENTRE · DEMO</div></header>
+<main>
+<section class="hero"><h1>All Sports. One Place.</h1><p class="sub">Live-score centre, fixtures and match results — cricket, football and more.</p></section>
+<div class="notice">DEMO DATA: Scores shown here are examples, not live match information. A licensed sports-data API must be connected before displaying real-time scores.</div>
+<div class="tabs" id="tabs">
+<button class="active" data-sport="All">All Sports</button><button data-sport="Cricket">Cricket</button><button data-sport="Football">Football</button><button data-sport="Basketball">Basketball</button><button data-sport="Tennis">Tennis</button><button data-sport="Kabaddi">Kabaddi</button>
+</div>
+<input id="search" placeholder="Search team, league or match…">
+<div class="sectionhead"><h2>Matches</h2><span class="pill" id="count">5 demo matches</span></div>
+<div class="cards" id="matches"></div>
+</main>
+<footer>MAHAKAL BOOK · Sports information demo · No betting, deposits or cash prizes</footer>
+<script>
+const data=[
+{sport:"Cricket",league:"Demo T20 League",a:"Mumbai Stars",b:"Delhi Kings",score:"142/4 · 16.2 ov",state:"Example live score",status:"LIVE"},
+{sport:"Football",league:"Demo Premier League",a:"North City",b:"United FC",score:"2 - 1",state:"Example match clock · 67′",status:"LIVE"},
+{sport:"Basketball",league:"Demo Pro League",a:"Falcons",b:"Wolves",score:"78 - 72",state:"Example · Q3",status:"LIVE"},
+{sport:"Tennis",league:"Demo Open",a:"Player A",b:"Player B",score:"6-4, 3-2",state:"Example set score",status:"LIVE"},
+{sport:"Kabaddi",league:"Demo Kabaddi Cup",a:"Warriors",b:"Titans",score:"Starts 7:30 PM",state:"Example upcoming fixture",status:"UPCOMING"}
+];
+let sport="All";
+function render(){let q=document.getElementById("search").value.toLowerCase();let rows=data.filter(x=>(sport==="All"||x.sport===sport)&&[x.a,x.b,x.league,x.sport].join(" ").toLowerCase().includes(q));
+document.getElementById("count").textContent=rows.length+" demo matches";
+document.getElementById("matches").innerHTML=rows.length?rows.map(x=>`<article class="match"><div class="league">${x.sport.toUpperCase()} · ${x.league}</div><div class="teams"><div class="team">${x.a}</div><div class="score">${x.score}</div><div class="team">${x.b}</div></div><div class="meta"><span>${x.state}</span><b class="${x.status==='LIVE'?'status':'upcoming'}">${x.status}</b></div></article>`).join(""):'<div class="empty">No demo matches found.</div>'}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));b.classList.add("active");sport=b.dataset.sport;render()}));
+document.getElementById("search").addEventListener("input",render);render();
+</script>
+</body></html>
